@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estúdio Loja: imagens para App Store e Google Play</title>
+  <!-- Fontes do Google. Sem internet o app funciona com as fontes do computador. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600;800&family=Outfit:wght@400;600;800&family=Playfair+Display:wght@400;600;800&family=Poppins:wght@400;600;800&family=Sora:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Estúdio Loja</h1>
+    <select id="format" title="Loja e tamanho"></select>
+    <div class="actions">
+      <button id="newProject">Novo</button>
+      <label class="btn">Abrir<input id="openProject" type="file" accept=".json" hidden></label>
+      <button id="saveProject">Salvar projeto</button>
+      <button id="exportOne">Baixar esta</button>
+      <button id="exportAll">Baixar todas</button>
+      <button id="exportPack" class="primary">Pacote das lojas</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="left">
+      <section>
+        <h2>Modelos prontos</h2>
+        <div id="templates"></div>
+      </section>
+      <section>
+        <h2>Fundo</h2>
+        <select id="bg"></select>
+        <div id="bgImageRow" hidden>
+          <label class="btn wide">Escolher imagem de fundo<input id="bgFile" type="file" accept="image/*" hidden></label>
+          <label>Escurecer <input id="bgDim" type="range" min="0" max="0.9" step="0.05"></label>
+        </div>
+        <button id="reseed" class="wide">Variar desenho do fundo</button>
+        <h3>Cores</h3>
+        <div id="palettes"></div>
+        <div class="colors">
+          <label>Cor 1<input type="color" id="color0"></label>
+          <label>Cor 2<input type="color" id="color1"></label>
+          <label>Destaque<input type="color" id="color2"></label>
+          <label>Texto<input type="color" id="color3"></label>
+        </div>
+      </section>
+    </aside>
+
+    <div id="center">
+      <div id="stage"><canvas id="canvas" tabindex="0"></canvas></div>
+      <p class="hint">Arraste o texto, o aparelho e as formas. Puxe os cantos (ou use a rolagem) para mudar o tamanho, setas ajustam, Delete apaga a forma. Solte capturas aqui.</p>
+      <div id="filmstrip">
+        <div id="slides"></div>
+        <div class="slidebar">
+          <button id="addSlide">+ Tela</button>
+          <button id="dupSlide">Duplicar</button>
+          <button id="moveLeft" title="Mover para a esquerda">◀</button>
+          <button id="moveRight" title="Mover para a direita">▶</button>
+          <button id="delSlide">Excluir</button>
+          <span id="count" title="Telas / limite da loja"></span>
+        </div>
+      </div>
+    </div>
+
+    <aside id="right">
+      <section>
+        <h2>Esta tela</h2>
+        <label class="btn wide primary">Enviar capturas<input id="shot" type="file" accept="image/*" multiple hidden></label>
+        <label>Título<textarea id="title" rows="2"></textarea></label>
+        <label>Subtítulo<textarea id="subtitle" rows="2"></textarea></label>
+        <label>Encaixe da captura
+          <select id="fit"><option value="cover">Preencher a tela</option><option value="contain">Mostrar inteira</option></select>
+        </label>
+        <label>Zoom <input id="zoom" type="range" min="1" max="2.5" step="0.01"></label>
+        <label>Rolar captura <input id="panY" type="range" min="0" max="1" step="0.01"></label>
+      </section>
+      <section>
+        <h2>Aparelho</h2>
+        <select id="device"></select>
+        <label>Cor da moldura<select id="frameColor"></select></label>
+        <label class="check"><input type="checkbox" id="landscape"> Deitado (celular e tablet)</label>
+        <label class="check"><input type="checkbox" id="hideDevice"> Esconder nesta tela</label>
+        <label>Posição do texto<select id="layout"></select></label>
+        <label>Tamanho <input id="devScale" type="range" min="0.2" max="3" step="0.01"></label>
+        <label>Girar <input id="devRot" type="range" min="-45" max="45" step="1"></label>
+        <label>Sombra <input id="shadow" type="range" min="0" max="2" step="0.1"></label>
+      </section>
+      <section>
+        <h2>Texto</h2>
+        <label>Fonte<select id="font"></select></label>
+        <label>Peso do título
+          <select id="titleWeight"><option value="400">Normal</option><option value="600">Seminegrito</option><option value="800">Negrito forte</option></select>
+        </label>
+        <label>Tamanho do título <input id="titleSize" type="range" min="0.04" max="0.15" step="0.002"></label>
+        <label>Tamanho do subtítulo <input id="subSize" type="range" min="0.02" max="0.08" step="0.002"></label>
+      </section>
+      <section>
+        <h2>Bolas e formas</h2>
+        <div class="row"><select id="shapeType"></select><button id="addShape">Adicionar</button></div>
+        <div id="shapeProps" hidden>
+          <label>Cor<input type="color" id="shapeColor"></label>
+          <label>Tamanho <input id="shapeSize" type="range" min="0.02" max="1.6" step="0.01"></label>
+          <label>Transparência <input id="shapeAlpha" type="range" min="0.05" max="1" step="0.05"></label>
+          <label>Girar <input id="shapeRot" type="range" min="-180" max="180" step="1"></label>
+          <label class="check"><input type="checkbox" id="shapeFront"> Na frente do aparelho</label>
+          <button id="delShape" class="wide">Apagar forma</button>
+        </div>
+        <button id="resetPos" class="wide">Voltar posições ao padrão</button>
+        <button id="applyAll" class="wide">Copiar ajustes para todas as telas</button>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="packDialog">
+    <h2>Gerar para quais tamanhos?</h2>
+    <p>Cada tamanho usa o aparelho próprio dele. O formato aberto usa o que está na tela. Posições arrastadas são proporcionais, então confira os formatos deitados antes de publicar.</p>
+    <div id="formatList"></div>
+    <div class="row"><button id="packCancel">Cancelar</button><button id="packGo" class="primary">Gerar ZIP</button></div>
+  </dialog>
+  <dialog id="newDialog">
+    <h2>Começar um projeto novo?</h2>
+    <p>O projeto atual será substituído. Use "Salvar projeto" antes se quiser guardar.</p>
+    <div class="row"><button id="newCancel">Cancelar</button><button id="newGo" class="primary">Começar novo</button></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
