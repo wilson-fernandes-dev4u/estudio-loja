@@ -1,0 +1,59 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: 13px/1.4 "Inter", "Segoe UI", sans-serif; background: #0f1015; color: #e8e9ee; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #181a22; border-bottom: 1px solid #272a36; flex-wrap: wrap; }
+h1 { font-size: 16px; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9aa0b4; margin-bottom: 2px; }
+h3 { font-size: 11px; color: #9aa0b4; }
+.actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+button, .btn, select, textarea { font: inherit; color: inherit; background: #252835; border: 1px solid #343849; border-radius: 7px; padding: 7px 10px; }
+button, .btn, select { cursor: pointer; }
+button:hover, .btn:hover { background: #30344a; }
+.primary { background: #5b6be3 !important; border-color: #5b6be3 !important; color: #fff; }
+.primary:hover { filter: brightness(1.12); }
+.btn { display: inline-block; text-align: center; }
+.wide { width: 100%; display: block; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; }
+aside { overflow-y: auto; background: #15171e; }
+section { padding: 14px; border-bottom: 1px solid #272a36; display: flex; flex-direction: column; gap: 9px; }
+label { display: flex; flex-direction: column; gap: 4px; color: #b9bdcc; }
+label.check { flex-direction: row; align-items: center; gap: 7px; }
+label.btn { color: #e8e9ee; }
+select, textarea { width: 100%; }
+#format { width: auto; }
+textarea { resize: vertical; }
+input[type=range] { width: 100%; accent-color: #5b6be3; }
+input[type=color] { width: 100%; height: 30px; border: 0; background: none; cursor: pointer; }
+.row { display: flex; gap: 6px; }
+#shapeProps { display: flex; flex-direction: column; gap: 9px; }
+#templates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tpl { padding: 3px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tpl canvas { width: 100%; height: auto; border-radius: 4px; }
+.tpl span { font-size: 10px; line-height: 1.2; }
+#palettes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.swatch { aspect-ratio: 1; border-radius: 50%; padding: 0; }
+.colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 11px; }
+#center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 18px; }
+#canvas { max-width: 100%; max-height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.6); touch-action: none; outline: none; }
+.hint { text-align: center; color: #767c90; font-size: 11px; padding: 0 10px 6px; }
+#filmstrip { border-top: 1px solid #272a36; background: #15171e; padding: 8px 10px; }
+#slides { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+#slides canvas { flex: none; height: 110px; width: auto; border: 2px solid transparent; border-radius: 5px; cursor: pointer; }
+#slides canvas.active { border-color: #5b6be3; }
+.slidebar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#count { margin-left: auto; color: #9aa0b4; }
+#count.over { color: #ff7a7a; font-weight: 700; }
+dialog { margin: auto; background: #1b1d27; color: inherit; border: 1px solid #343849; border-radius: 12px; padding: 20px; max-width: 460px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog p { color: #b9bdcc; margin: 8px 0 12px; }
+#formatList { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+#formatList label { flex-direction: row; gap: 8px; }
+dialog .row { justify-content: flex-end; }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); background: #2b2f42; padding: 10px 16px; border-radius: 8px; opacity: 0; pointer-events: none; transition: .2s; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1000px) {
+  body { height: auto; }
+  main { grid-template-columns: 1fr; }
+  #center { order: -1; height: 80vh; }
+}
